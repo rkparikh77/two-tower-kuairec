@@ -1,0 +1,6 @@
+{
+  "neighbour_same_category": 0.348,
+  "chance": 0.119,
+  "neighbour_same_length_bucket": 0.987,
+  "chance_length_bucket": 0.061
+}

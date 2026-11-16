@@ -1,0 +1,365 @@
+{
+  "config": {
+    "epochs": 16,
+    "dropout": 0.4,
+    "temp": 0.1
+  },
+  "labels": {
+    "naive": {
+      "train_positives": 719457,
+      "train_rows": 8755674,
+      "test_users": 1411,
+      "test_videos": 3327,
+      "popularity": {
+        "recall@50": 0.2333,
+        "precision@50": 0.3496,
+        "ndcg@50": 0.4569,
+        "median_seconds_recommended": 4.949,
+        "share_of_catalog_recommended": 0.0171,
+        "share_from_top100_popular": 1.0,
+        "users": 1411,
+        "val_recall@50": 0.1579
+      },
+      "like_rate": {
+        "recall@50": 0.2733,
+        "precision@50": 0.3973,
+        "ndcg@50": 0.5135,
+        "median_seconds_recommended": 4.501,
+        "share_of_catalog_recommended": 0.0168,
+        "share_from_top100_popular": 0.7797,
+        "users": 1411,
+        "val_recall@50": 0.0676
+      },
+      "two_tower_no_logq": {
+        "recall@50": 0.2592,
+        "precision@50": 0.346,
+        "ndcg@50": 0.4414,
+        "median_seconds_recommended": 4.6,
+        "share_of_catalog_recommended": 0.2822,
+        "share_from_top100_popular": 0.55,
+        "users": 1411,
+        "val_recall@50": 0.0326,
+        "train_seconds": 154,
+        "heldout_auc": 0.7381,
+        "judged_by_debiased": {
+          "recall@50": 0.0694,
+          "precision@50": 0.0831,
+          "ndcg@50": 0.1157,
+          "median_seconds_recommended": 4.6,
+          "share_of_catalog_recommended": 0.2822,
+          "share_from_top100_popular": 0.55,
+          "users": 1406
+        }
+      },
+      "two_tower_logq": {
+        "recall@50": 0.2326,
+        "precision@50": 0.2906,
+        "ndcg@50": 0.3943,
+        "median_seconds_recommended": 5.167,
+        "share_of_catalog_recommended": 0.1903,
+        "share_from_top100_popular": 0.5118,
+        "users": 1411,
+        "val_recall@50": 0.2997,
+        "train_seconds": 168,
+        "heldout_auc": 0.7851,
+        "judged_by_debiased": {
+          "recall@50": 0.0646,
+          "precision@50": 0.0782,
+          "ndcg@50": 0.1115,
+          "median_seconds_recommended": 5.167,
+          "share_of_catalog_recommended": 0.1903,
+          "share_from_top100_popular": 0.5118,
+          "users": 1406
+        }
+      },
+      "two_tower_logq_hard_negatives": {
+        "recall@50": 0.2373,
+        "precision@50": 0.2896,
+        "ndcg@50": 0.3901,
+        "median_seconds_recommended": 5.248,
+        "share_of_catalog_recommended": 0.1963,
+        "share_from_top100_popular": 0.5122,
+        "users": 1411,
+        "val_recall@50": 0.3007,
+        "train_seconds": 183,
+        "heldout_auc": 0.7835,
+        "judged_by_debiased": {
+          "recall@50": 0.0673,
+          "precision@50": 0.0775,
+          "ndcg@50": 0.1099,
+          "median_seconds_recommended": 5.248,
+          "share_of_catalog_recommended": 0.1963,
+          "share_from_top100_popular": 0.5122,
+          "users": 1406
+        }
+      },
+      "two_tower_pointwise": {
+        "recall@50": 0.2748,
+        "precision@50": 0.397,
+        "ndcg@50": 0.5145,
+        "median_seconds_recommended": 4.501,
+        "share_of_catalog_recommended": 0.0881,
+        "share_from_top100_popular": 0.7665,
+        "users": 1411,
+        "heldout_auc": 0.856,
+        "train_seconds": 88,
+        "judged_by_debiased": {
+          "recall@50": 0.078,
+          "precision@50": 0.0992,
+          "ndcg@50": 0.1487,
+          "median_seconds_recommended": 4.501,
+          "share_of_catalog_recommended": 0.0881,
+          "share_from_top100_popular": 0.7665,
+          "users": 1406
+        },
+        "val_recall@50": 0.0494
+      },
+      "rerank": {
+        "retrieval_model": "two_tower_pointwise",
+        "features": {
+          "tower_score": 0.2995,
+          "user_x_length_like_rate": 0.0322,
+          "user_x_category_like_rate": 0.0039,
+          "user_like_rate": 0.0037,
+          "item_seconds": 0.0036,
+          "item_log_likes": 0.0028,
+          "item_like_rate": 0.0021,
+          "user_log_impressions": 0.002,
+          "item_log_impressions": 0.0018
+        },
+        "tower_top10": {
+          "recall@10": 0.1145,
+          "precision@10": 0.6665,
+          "ndcg@10": 0.6738,
+          "median_seconds_recommended": 3.27,
+          "share_of_catalog_recommended": 0.0144,
+          "share_from_top100_popular": 0.9082,
+          "users": 1411
+        },
+        "reranked_top10": {
+          "recall@10": 0.1147,
+          "precision@10": 0.6703,
+          "ndcg@10": 0.6765,
+          "median_seconds_recommended": 3.27,
+          "share_of_catalog_recommended": 0.0171,
+          "share_from_top100_popular": 0.9125,
+          "users": 1411
+        },
+        "popularity_top10": {
+          "recall@10": 0.0954,
+          "precision@10": 0.5832,
+          "ndcg@10": 0.6114,
+          "median_seconds_recommended": 3.3,
+          "share_of_catalog_recommended": 0.0036,
+          "share_from_top100_popular": 1.0,
+          "users": 1411
+        },
+        "tower_top50": {
+          "recall@50": 0.2748,
+          "precision@50": 0.397,
+          "ndcg@50": 0.5145,
+          "median_seconds_recommended": 4.501,
+          "share_of_catalog_recommended": 0.0881,
+          "share_from_top100_popular": 0.7665,
+          "users": 1411
+        },
+        "reranked_top50": {
+          "recall@50": 0.2746,
+          "precision@50": 0.3967,
+          "ndcg@50": 0.5145,
+          "median_seconds_recommended": 4.501,
+          "share_of_catalog_recommended": 0.1031,
+          "share_from_top100_popular": 0.7901,
+          "users": 1411
+        },
+        "popularity_top50": {
+          "recall@50": 0.2333,
+          "precision@50": 0.3496,
+          "ndcg@50": 0.4569,
+          "median_seconds_recommended": 4.949,
+          "share_of_catalog_recommended": 0.0171,
+          "share_from_top100_popular": 1.0,
+          "users": 1411
+        }
+      }
+    },
+    "debiased": {
+      "train_positives": 719843,
+      "train_rows": 8755674,
+      "test_users": 1411,
+      "test_videos": 3327,
+      "popularity": {
+        "recall@50": 0.0524,
+        "precision@50": 0.0779,
+        "ndcg@50": 0.1114,
+        "median_seconds_recommended": 9.853,
+        "share_of_catalog_recommended": 0.0165,
+        "share_from_top100_popular": 1.0,
+        "users": 1406,
+        "val_recall@50": 0.1067
+      },
+      "like_rate": {
+        "recall@50": 0.0768,
+        "precision@50": 0.0981,
+        "ndcg@50": 0.1411,
+        "median_seconds_recommended": 11.815,
+        "share_of_catalog_recommended": 0.0159,
+        "share_from_top100_popular": 0.5776,
+        "users": 1406,
+        "val_recall@50": 0.0021
+      },
+      "two_tower_no_logq": {
+        "recall@50": 0.0598,
+        "precision@50": 0.0789,
+        "ndcg@50": 0.109,
+        "median_seconds_recommended": 6.704,
+        "share_of_catalog_recommended": 0.5491,
+        "share_from_top100_popular": 0.0897,
+        "users": 1406,
+        "val_recall@50": 0.0207,
+        "train_seconds": 183,
+        "heldout_auc": 0.6741,
+        "judged_by_naive": {
+          "recall@50": 0.1429,
+          "precision@50": 0.2158,
+          "ndcg@50": 0.2766,
+          "median_seconds_recommended": 6.704,
+          "share_of_catalog_recommended": 0.5491,
+          "share_from_top100_popular": 0.0897,
+          "users": 1411
+        }
+      },
+      "two_tower_logq": {
+        "recall@50": 0.0632,
+        "precision@50": 0.0735,
+        "ndcg@50": 0.1045,
+        "median_seconds_recommended": 9.021,
+        "share_of_catalog_recommended": 0.2925,
+        "share_from_top100_popular": 0.2763,
+        "users": 1406,
+        "val_recall@50": 0.2019,
+        "train_seconds": 163,
+        "heldout_auc": 0.6438,
+        "judged_by_naive": {
+          "recall@50": 0.1146,
+          "precision@50": 0.1464,
+          "ndcg@50": 0.2103,
+          "median_seconds_recommended": 9.021,
+          "share_of_catalog_recommended": 0.2925,
+          "share_from_top100_popular": 0.2763,
+          "users": 1411
+        }
+      },
+      "two_tower_logq_hard_negatives": {
+        "recall@50": 0.062,
+        "precision@50": 0.0733,
+        "ndcg@50": 0.1038,
+        "median_seconds_recommended": 8.598,
+        "share_of_catalog_recommended": 0.3087,
+        "share_from_top100_popular": 0.2425,
+        "users": 1406,
+        "val_recall@50": 0.2005,
+        "train_seconds": 228,
+        "heldout_auc": 0.6445,
+        "judged_by_naive": {
+          "recall@50": 0.1098,
+          "precision@50": 0.145,
+          "ndcg@50": 0.2061,
+          "median_seconds_recommended": 8.598,
+          "share_of_catalog_recommended": 0.3087,
+          "share_from_top100_popular": 0.2425,
+          "users": 1411
+        }
+      },
+      "two_tower_pointwise": {
+        "recall@50": 0.0872,
+        "precision@50": 0.1097,
+        "ndcg@50": 0.16,
+        "median_seconds_recommended": 8.213,
+        "share_of_catalog_recommended": 0.1217,
+        "share_from_top100_popular": 0.402,
+        "users": 1406,
+        "heldout_auc": 0.809,
+        "train_seconds": 103,
+        "judged_by_naive": {
+          "recall@50": 0.1894,
+          "precision@50": 0.2585,
+          "ndcg@50": 0.3831,
+          "median_seconds_recommended": 8.213,
+          "share_of_catalog_recommended": 0.1217,
+          "share_from_top100_popular": 0.402,
+          "users": 1411
+        },
+        "val_recall@50": 0.0338
+      },
+      "rerank": {
+        "retrieval_model": "two_tower_pointwise",
+        "features": {
+          "tower_score": 0.1706,
+          "user_x_length_like_rate": 0.0577,
+          "user_like_rate": 0.0246,
+          "user_x_category_like_rate": 0.0085,
+          "user_log_impressions": 0.0046,
+          "item_log_likes": 0.0043,
+          "item_seconds": 0.0035,
+          "item_like_rate": 0.0031,
+          "item_log_impressions": 0.0027
+        },
+        "tower_top10": {
+          "recall@10": 0.0445,
+          "precision@10": 0.1989,
+          "ndcg@10": 0.2145,
+          "median_seconds_recommended": 3.27,
+          "share_of_catalog_recommended": 0.0258,
+          "share_from_top100_popular": 0.6376,
+          "users": 1406
+        },
+        "reranked_top10": {
+          "recall@10": 0.044,
+          "precision@10": 0.1957,
+          "ndcg@10": 0.2101,
+          "median_seconds_recommended": 3.27,
+          "share_of_catalog_recommended": 0.0535,
+          "share_from_top100_popular": 0.6124,
+          "users": 1406
+        },
+        "popularity_top10": {
+          "recall@10": 0.0225,
+          "precision@10": 0.1169,
+          "ndcg@10": 0.1465,
+          "median_seconds_recommended": 9.963,
+          "share_of_catalog_recommended": 0.0039,
+          "share_from_top100_popular": 1.0,
+          "users": 1406
+        },
+        "tower_top50": {
+          "recall@50": 0.0872,
+          "precision@50": 0.1097,
+          "ndcg@50": 0.16,
+          "median_seconds_recommended": 8.213,
+          "share_of_catalog_recommended": 0.1217,
+          "share_from_top100_popular": 0.402,
+          "users": 1406
+        },
+        "reranked_top50": {
+          "recall@50": 0.0866,
+          "precision@50": 0.1092,
+          "ndcg@50": 0.1585,
+          "median_seconds_recommended": 8.434,
+          "share_of_catalog_recommended": 0.217,
+          "share_from_top100_popular": 0.4478,
+          "users": 1406
+        },
+        "popularity_top50": {
+          "recall@50": 0.0524,
+          "precision@50": 0.0779,
+          "ndcg@50": 0.1114,
+          "median_seconds_recommended": 9.853,
+          "share_of_catalog_recommended": 0.0165,
+          "share_from_top100_popular": 1.0,
+          "users": 1406
+        }
+      }
+    }
+  }
+}
