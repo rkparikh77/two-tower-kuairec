@@ -1,10 +1,18 @@
-# two-tower-kuairec
+# two-tower-kuairec: Two-Tower Neural Retrieval for Video Recommendation on KuaiRec
+
+**A deep learning recommender system (dual-encoder candidate retrieval with in-batch softmax and logQ correction) trained on 10.3M real short-video interactions and evaluated against fully observed ground-truth user preferences.**
 
 A two-tower video recommender trained on 10.3M real watch records from a short-video app (KuaiRec), checked against users whose taste is fully known.
 
 ![Each model scored on logged data and on fully observed users](results/recall.png)
 
 The best model reaches **27.5% Recall@50** on fully observed users, against 23.3% for recommending the most-liked videos. Getting there meant finding out that the standard recipe (in-batch softmax with logQ correction) wins on the usual offline metric and only ties popularity on the ground truth.
+
+## Highlights
+
+- **27.5% Recall@50** on fully observed users vs 23.3% for a popularity baseline.
+- **Offline evaluation pitfall, measured:** the standard logged-data metric ranks the candidate models in nearly reverse order of the ground truth.
+- **Analysis:** watch-ratio labels driven by video length, learned embedding structure, and a stage-2 re-ranker that did not help (reported).
 
 ## What makes this dataset different
 
